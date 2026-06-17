@@ -95,6 +95,31 @@ const ordersSample = [
 
 //Start Coding Here
 
+type orderStatus = "pending" | "shipped" | "delivered" | "cancelled";
+  interface order {
+    orderId: string;
+    status: orderStatus;
+    productName: string;
+    price: number;
+    quantity: number;
+    discount?: number;
+}
+
+const orders: order[] = ordersSample as order[];
+
+function totalByStatusWithDiscount(orders: order[], targetStatus: orderStatus): number {
+  let total = 0;
+
+  for (const order of orders) {
+    if (order.status === targetStatus) {
+      total += order.price * order.quantity - (order.discount ?? 0);
+    }
+  }
+
+  return total;
+}
+
+
 const totalShipped = totalByStatusWithDiscount(orders, "shipped");
 console.log("Total for shipped orders with discount:", totalShipped);
 
